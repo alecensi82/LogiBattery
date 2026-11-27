@@ -184,6 +184,7 @@ struct MenuContent: View {
             Divider()
             HStack {
                 Button("Esci") { NSApp.terminate(nil) }.keyboardShortcut("q")
+                Button("Crediti…") { AboutWindow.show() }
                 Spacer()
                 Text("v\(updater.currentVersion)").font(.caption).foregroundStyle(.tertiary)
             }

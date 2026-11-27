@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="Icona Logi Battery"></p>
+
 # Logi Battery
 
 App per la barra dei menu di macOS, con widget, che mostra la percentuale di batteria di mouse e tastiere Logitech (MX Master, MX Anywhere, MX Keys…).
@@ -59,3 +61,7 @@ Lo script compila con il certificato Developer ID, notarizza, crea `dist/LogiBat
 ## Licenza
 
 MIT
+
+## Crediti
+
+Ideata e realizzata da **Alessandro Censi** — [alessandrocensi.it](https://www.alessandrocensi.it)
