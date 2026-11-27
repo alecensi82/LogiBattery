@@ -1,5 +1,5 @@
 // Genera l'icona dell'app (1024 px) e tutte le misure per l'asset catalog.
-// Uso: swift scripts/make-icon.swift
+// Uso: swift Scripts/make-icon.swift
 import SwiftUI
 import AppKit
 
@@ -56,7 +56,7 @@ struct Icon: View {
     guard let cg = r.cgImage else { fatalError("render fallito") }
     let rep = NSBitmapImageRep(cgImage: cg)
     let png = rep.representation(using: .png, properties: [:])!
-    let dir = URL(fileURLWithPath: "App/Assets.xcassets/AppIcon.appiconset")
+    let dir = URL(fileURLWithPath: "Resources/Assets.xcassets/AppIcon.appiconset")
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     try png.write(to: dir.appendingPathComponent("icon_1024.png"))
 }
@@ -70,8 +70,8 @@ for (pt, scale) in sizes {
     let name = "icon_\(pt)x\(pt)@\(scale)x.png"
     let p = Process()
     p.executableURL = URL(fileURLWithPath: "/usr/bin/sips")
-    p.arguments = ["-z", "\(px)", "\(px)", "App/Assets.xcassets/AppIcon.appiconset/icon_1024.png",
-                   "--out", "App/Assets.xcassets/AppIcon.appiconset/\(name)"]
+    p.arguments = ["-z", "\(px)", "\(px)", "Resources/Assets.xcassets/AppIcon.appiconset/icon_1024.png",
+                   "--out", "Resources/Assets.xcassets/AppIcon.appiconset/\(name)"]
     p.standardOutput = FileHandle.nullDevice
     try p.run(); p.waitUntilExit()
     images.append("""
@@ -79,7 +79,8 @@ for (pt, scale) in sizes {
     """)
 }
 let contents = "{\n  \"images\": [\n" + images.joined(separator: ",\n") + "\n  ],\n  \"info\": { \"version\": 1, \"author\": \"xcode\" }\n}\n"
-try contents.write(toFile: "App/Assets.xcassets/AppIcon.appiconset/Contents.json", atomically: true, encoding: .utf8)
-try "{ \"info\": { \"version\": 1, \"author\": \"xcode\" } }\n".write(toFile: "App/Assets.xcassets/Contents.json", atomically: true, encoding: .utf8)
-try? FileManager.default.removeItem(atPath: "App/Assets.xcassets/AppIcon.appiconset/icon_1024.png")
-try? FileManager.default.copyItem(atPath: "App/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png", toPath: "docs/icon.png")
+try contents.write(toFile: "Resources/Assets.xcassets/AppIcon.appiconset/Contents.json", atomically: true, encoding: .utf8)
+try "{ \"info\": { \"version\": 1, \"author\": \"xcode\" } }\n".write(toFile: "Resources/Assets.xcassets/Contents.json", atomically: true, encoding: .utf8)
+try? FileManager.default.removeItem(atPath: "Resources/Assets.xcassets/AppIcon.appiconset/icon_1024.png")
+try? FileManager.default.removeItem(atPath: "icona.png")
+try? FileManager.default.copyItem(atPath: "Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png", toPath: "icona.png")

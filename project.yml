@@ -16,9 +16,9 @@ targets:
   LogiBattery:
     type: application
     platform: macOS
-    sources: [App, Shared]
+    sources: [Sources/App, Sources/Shared, Resources/Assets.xcassets]
     info:
-      path: App/Info.plist
+      path: Resources/Info-App.plist
       properties:
         LSUIElement: true
         CFBundleLocalizations: [it]
@@ -26,7 +26,7 @@ targets:
         CFBundleDisplayName: Logi Battery
         LSApplicationCategoryType: public.app-category.utilities
     entitlements:
-      path: App/LogiBattery.entitlements
+      path: Resources/LogiBattery.entitlements
       properties:
         com.apple.security.application-groups: [9F246H82T6.it.censi.LogiBattery]
     settings:
@@ -38,15 +38,15 @@ targets:
   LogiBatteryWidget:
     type: app-extension
     platform: macOS
-    sources: [Widget, Shared/Snapshot.swift]
+    sources: [Sources/Widget, Sources/Shared/Snapshot.swift]
     info:
-      path: Widget/Info.plist
+      path: Resources/Info-Widget.plist
       properties:
         CFBundleDisplayName: Logi Battery
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: Widget/LogiBatteryWidget.entitlements
+      path: Resources/LogiBatteryWidget.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups: [9F246H82T6.it.censi.LogiBattery]

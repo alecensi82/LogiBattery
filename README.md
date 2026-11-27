@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Icona Logi Battery"></p>
+<p align="center"><img src="icona.png" width="128" alt="Icona Logi Battery"></p>
 
 # Logi Battery
 
@@ -37,26 +37,26 @@ I dispositivi in standby vengono svegliati e letti in pochi secondi. Se un dispo
 Servono Xcode 16+ e [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
-xcodegen generate
-open LogiBattery.xcodeproj
+./build.sh                    # compila, installa in /Applications e riavvia (uso locale)
+Scripts/release.sh --publish  # Developer ID + notarizzazione + release GitHub
 ```
 
-Il team di firma e l'App Group (`9F246H82T6.it.censi.LogiBattery`) sono in `project.yml`: se compili con un altro account Apple Developer cambia `DEVELOPMENT_TEAM` e l'identificativo dell'App Group (anche in `Shared/Snapshot.swift`).
-
-### Release
-
-```bash
-scripts/release.sh --publish
-```
-
-Lo script compila con il certificato Developer ID, notarizza, crea `dist/LogiBattery.zip` e pubblica la release su GitHub. La versione si cambia in `project.yml` (`MARKETING_VERSION`).
+La versione si cambia in `project.yml` (`MARKETING_VERSION`). Il team di firma e l'App Group (`9F246H82T6.it.censi.LogiBattery`) sono in `project.yml`: se compili con un altro account Apple Developer cambia `DEVELOPMENT_TEAM` e l'identificativo dell'App Group (anche in `Sources/Shared/Snapshot.swift`).
 
 ## Struttura
 
-- `Shared/HIDPP.swift` — lettura batteria via IOKit HID / HID++.
-- `Shared/Snapshot.swift` — modello dati condiviso tra app e widget (App Group).
-- `App/` — app per la barra dei menu e aggiornamenti.
-- `Widget/` — widget WidgetKit.
+```
+Sources/
+  App/        app per la barra dei menu, crediti, aggiornamenti
+  Widget/     widget WidgetKit
+  Shared/     lettura batteria HID++ e dati condivisi (App Group)
+Resources/    icona (Assets.xcassets), Info.plist, entitlements
+Scripts/      release.sh (firma, notarizzazione, pubblicazione), make-icon.swift
+build.sh      build locale
+icona.png     icona 1024 px
+```
+
+In locale, non nel repository: `Release/` (zip notarizzati di ogni versione) e `Backup/` (sorgenti di ogni versione), creati da `Scripts/release.sh`.
 
 ## Licenza
 

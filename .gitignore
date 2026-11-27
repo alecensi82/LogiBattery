@@ -1,5 +1,6 @@
 build/
-dist/
+Release/
+Backup/
 *.xcodeproj/
 .DS_Store
 xcuserdata/
