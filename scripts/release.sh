@@ -3,11 +3,11 @@
 # Uso: scripts/release.sh [--publish]
 #   --publish  crea anche la release GitHub vX.Y con lo zip allegato (richiede gh).
 # Prerequisito, una volta sola:
-#   xcrun notarytool store-credentials "LogiBattery" --team-id 9F246H82T6 --apple-id <apple-id>
+#   xcrun notarytool store-credentials "muletto-notary" --team-id 9F246H82T6 --apple-id <apple-id>
 set -euo pipefail
 cd "${0:A:h}/.."
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
-PROFILE=${NOTARY_PROFILE:-LogiBattery}
+PROFILE=${NOTARY_PROFILE:-muletto-notary}
 OUT=dist
 APP=$OUT/LogiBattery.app
 
@@ -17,7 +17,7 @@ xcodebuild -project LogiBattery.xcodeproj -scheme LogiBattery -configuration Rel
   -derivedDataPath build/release \
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Developer ID Application" \
   DEVELOPMENT_TEAM=9F246H82T6 PROVISIONING_PROFILE_SPECIFIER="" \
-  OTHER_CODE_SIGN_FLAGS="--timestamp" build | grep -E "error|BUILD" || true
+  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO OTHER_CODE_SIGN_FLAGS="--timestamp" build | grep -E "error|BUILD" || true
 ditto build/release/Build/Products/Release/LogiBattery.app "$APP"
 codesign --verify --deep --strict "$APP"
 
