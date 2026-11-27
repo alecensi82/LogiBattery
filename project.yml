@@ -1,0 +1,56 @@
+name: LogiBattery
+options:
+  bundleIdPrefix: it.censi
+  developmentLanguage: it
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 9F246H82T6
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  LogiBattery:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleLocalizations: [it]
+        CFBundleDevelopmentRegion: it
+        CFBundleDisplayName: Logi Battery
+        LSApplicationCategoryType: public.app-category.utilities
+    entitlements:
+      path: App/LogiBattery.entitlements
+      properties:
+        com.apple.security.application-groups: [9F246H82T6.it.censi.LogiBattery]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.censi.LogiBattery
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LogiBatteryWidget
+  LogiBatteryWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared/Snapshot.swift]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Logi Battery
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/LogiBatteryWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [9F246H82T6.it.censi.LogiBattery]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.censi.LogiBattery.Widget
+        GENERATE_INFOPLIST_FILE: YES

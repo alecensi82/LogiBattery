@@ -1,0 +1,61 @@
+# Logi Battery
+
+App per la barra dei menu di macOS, con widget, che mostra la percentuale di batteria di mouse e tastiere Logitech (MX Master, MX Anywhere, MX Keys…).
+
+- **Barra dei menu**: icona e percentuale del dispositivo più scarico.
+- **Menu**: tutti i dispositivi, dal più scarico al più carico, con il tipo di collegamento (**Bolt**, **Unifying** o **Bluetooth**), lo stato di ricarica e l'ultimo valore noto dei dispositivi spenti.
+- **Widget** piccolo e medio per la scrivania e il Centro Notifiche.
+- **Aggiornamenti automatici** dalle Release di GitHub.
+
+Non serve Logi Options+: l'app parla direttamente con i dispositivi tramite il protocollo HID++ 2.0 (feature `0x1004` Unified Battery, `0x1000` Battery Status, `0x1001` Battery Voltage).
+
+## Installazione
+
+1. Scarica `LogiBattery-x.y.zip` dalla pagina [Releases](https://github.com/alecensi82/LogiBattery/releases/latest).
+2. Estrai lo zip e trascina **LogiBattery.app** in **Applicazioni**.
+3. Aprila: compare nella barra dei menu in alto. Nel menu attiva **Apri al login**.
+4. Per il widget: clic destro sulla scrivania → **Modifica widget** → cerca "Batterie Logitech".
+
+Requisiti: macOS 14 Sonoma o successivo.
+
+## Dispositivi supportati
+
+Tutti i dispositivi Logitech HID++ 2.0 collegati tramite:
+
+| Collegamento | Note |
+|---|---|
+| Ricevitore Logi Bolt | |
+| Ricevitore Unifying | |
+| Bluetooth / Bluetooth LE | |
+
+I dispositivi in standby vengono svegliati e letti in pochi secondi. Se un dispositivo è spento, resta in elenco con l'ultima percentuale letta.
+
+## Compilare dal codice
+
+Servono Xcode 16+ e [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+xcodegen generate
+open LogiBattery.xcodeproj
+```
+
+Il team di firma e l'App Group (`9F246H82T6.it.censi.LogiBattery`) sono in `project.yml`: se compili con un altro account Apple Developer cambia `DEVELOPMENT_TEAM` e l'identificativo dell'App Group (anche in `Shared/Snapshot.swift`).
+
+### Release
+
+```bash
+scripts/release.sh --publish
+```
+
+Lo script compila con il certificato Developer ID, notarizza, crea `dist/LogiBattery-x.y.zip` e pubblica la release su GitHub. La versione si cambia in `project.yml` (`MARKETING_VERSION`).
+
+## Struttura
+
+- `Shared/HIDPP.swift` — lettura batteria via IOKit HID / HID++.
+- `Shared/Snapshot.swift` — modello dati condiviso tra app e widget (App Group).
+- `App/` — app per la barra dei menu e aggiornamenti.
+- `Widget/` — widget WidgetKit.
+
+## Licenza
+
+MIT
