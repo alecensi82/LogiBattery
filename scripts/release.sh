@@ -22,7 +22,8 @@ ditto build/release/Build/Products/Release/LogiBattery.app "$APP"
 codesign --verify --deep --strict "$APP"
 
 VERSION=$(defaults read "$PWD/$APP/Contents/Info.plist" CFBundleShortVersionString)
-ZIP=$OUT/LogiBattery-$VERSION.zip
+# Nome fisso: così .../releases/latest/download/LogiBattery.zip punta sempre all'ultima versione.
+ZIP=$OUT/LogiBattery.zip
 
 echo "→ Notarizzazione v$VERSION…"
 ditto -c -k --keepParent "$APP" "$OUT/notarize.zip"

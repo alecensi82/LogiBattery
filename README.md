@@ -11,7 +11,7 @@ Non serve Logi Options+: l'app parla direttamente con i dispositivi tramite il p
 
 ## Installazione
 
-1. Scarica `LogiBattery-x.y.zip` dalla pagina [Releases](https://github.com/alecensi82/LogiBattery/releases/latest).
+1. Scarica [**LogiBattery.zip**](https://github.com/alecensi82/LogiBattery/releases/latest/download/LogiBattery.zip) (sempre l'ultima versione) oppure vai alla pagina [Releases](https://github.com/alecensi82/LogiBattery/releases/latest).
 2. Estrai lo zip e trascina **LogiBattery.app** in **Applicazioni**.
 3. Aprila: compare nella barra dei menu in alto. Nel menu attiva **Apri al login**.
 4. Per il widget: clic destro sulla scrivania → **Modifica widget** → cerca "Batterie Logitech".
@@ -47,7 +47,7 @@ Il team di firma e l'App Group (`9F246H82T6.it.censi.LogiBattery`) sono in `proj
 scripts/release.sh --publish
 ```
 
-Lo script compila con il certificato Developer ID, notarizza, crea `dist/LogiBattery-x.y.zip` e pubblica la release su GitHub. La versione si cambia in `project.yml` (`MARKETING_VERSION`).
+Lo script compila con il certificato Developer ID, notarizza, crea `dist/LogiBattery.zip` e pubblica la release su GitHub. La versione si cambia in `project.yml` (`MARKETING_VERSION`).
 
 ## Struttura
 
